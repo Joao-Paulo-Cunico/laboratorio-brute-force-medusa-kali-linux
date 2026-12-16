@@ -192,6 +192,7 @@ O Medusa identificou credenciais válidas para acesso à aplicação.
 Com uma das credenciais válidas obtidas, foi realizado o login no navegador, confirmando o acesso ao painel inicial do DVWA.
 
 ![Acesso confirmado ao DVWA após teste](images/06-acesso-dvwa.png)
+
 *Figura 6 — Painel inicial do DVWA após login com credencial válida.*
 
 ---
