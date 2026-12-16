@@ -86,6 +86,7 @@ ifconfig
 - **O que faz:** exibe as interfaces de rede configuradas. Na interface `eth0`, foi identificado o IP `192.168.56.102` com máscara `255.255.255.0`.
 
 ![Configuração de rede no Kali Linux](images/01-identificacao-rede-kali.png)
+
 *Figura 1 — Verificação da interface `eth0` e do endereço IP `192.168.56.102` no Kali Linux.*
 
 Em seguida, foi realizada a descoberta de hosts ativos na rede com o Nmap:
@@ -102,6 +103,7 @@ nmap -v -sn 192.168.56.100-120
 A varredura identificou os hosts ativos na rede, destacando o alvo `192.168.56.101` (com interface virtual Oracle VirtualBox).
 
 ![Descoberta de dispositivos com Nmap](images/02-descoberta-dispositivos-nmap.png)
+
 *Figura 2 — Varredura de hosts ativos na sub-rede `192.168.56.100-120` com o Nmap.*
 
 Também foram utilizados comandos auxiliares de terminal durante a navegação e organização:
@@ -144,6 +146,7 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
 O teste identificou uma combinação válida de credenciais (`[SUCCESS]`), omitida aqui por boas práticas de documentação.
 
 ![Teste de autenticação FTP com Medusa](images/03-teste-autenticacao-ftp.png)
+
 *Figura 3 — Execução do Medusa com o módulo FTP contra o host `192.168.56.101`.*
 
 Após a identificação da credencial, foi realizada a conexão manual ao serviço FTP para validar o acesso e verificar o diretório atual:
@@ -166,6 +169,7 @@ Antes de iniciar o teste automatizado, a aplicação **DVWA** foi acessada pelo 
 - Mensagem exibida em caso de erro: `Login failed`
 
 ![Tela de login do DVWA](images/04-login-dvwa.png)
+
 *Figura 4 — Formulário de autenticação da aplicação DVWA acessado pelo navegador.*
 
 Em seguida, o Medusa foi executado com o módulo HTTP para testar as credenciais das listas `users.txt` e `pass.txt`:
@@ -220,7 +224,7 @@ medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 5
 
 O teste foi concluído com êxito, identificando acesso válido ao compartilhamento administrativo (`ADMIN$ - Access Allowed`).
 
-![Teste SMB com Medusa](images/07-teste-autenticacao-smb.png)
+![Teste SMB com Medusa](images/07-teste-autenticacao-smb.png)    
 *Figura 7 — Execução do Medusa com o módulo `smbnt` no cenário de password spraying.*
 
 ---
